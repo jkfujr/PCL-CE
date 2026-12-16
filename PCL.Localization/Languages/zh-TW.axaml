@@ -1541,6 +1541,7 @@
     <!-- Launch.Account.Microsoft -->
 
     <sys:String x:Key="Launch.Account.Microsoft.Error.OperationFailed">Microsoft 登入操作失敗。請檢視錯誤詳情。</sys:String>
+    <sys:String x:Key="Launch.Account.Microsoft.Error.ClientIdMissing">目前版本未設定 Microsoft 登入所需的 OAuth Client ID，無法進行正版登入。請檢查建置設定。</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Error.Unknown">未知錯誤！</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Message">微軟登入驗證失敗，請考慮在 [設定 → 其他] 中關閉 [在微軟登入時驗證 SSL 證書]，然後再試。&#xA;&#xA;原始錯誤資訊：</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Title">微軟登入嘗試失敗</sys:String>

@@ -1541,6 +1541,7 @@
     <!-- Launch.Account.Microsoft -->
 
     <sys:String x:Key="Launch.Account.Microsoft.Error.OperationFailed">A Microsoft sign-in operation failed. See the details below.</sys:String>
+    <sys:String x:Key="Launch.Account.Microsoft.Error.ClientIdMissing">This build is missing the Microsoft OAuth client ID required for sign-in. Check the build configuration.</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Error.Unknown">Unknown error!</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Message">Microsoft login authentication failed.&#xA;Please consider disabling the 'Verify SSL certificates for Microsoft login' option in 'Settings → Miscellaneous' and try again.&#xA;&#xA;Original error message:</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Title">Microsoft login authentication failed</sys:String>

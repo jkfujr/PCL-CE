@@ -1,6 +1,7 @@
 using System.Security.Authentication;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.UI.Hints;
@@ -69,6 +70,12 @@ public partial class PageLoginMsViewModel : ViewModelBase
     {
         if (IsLoggingIn)
             return;
+        if (string.IsNullOrWhiteSpace(Secrets.MSOAuthClientId))
+        {
+            HintService.Show(Hints.Error(Lang.Text("Launch.Account.Microsoft.Error.ClientIdMissing")));
+            return;
+        }
+
         IsLoggingIn = true;
         IsLoginEnabled = false;
         IsBackVisible = false;

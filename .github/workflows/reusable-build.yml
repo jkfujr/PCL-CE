@@ -116,6 +116,16 @@ jobs:
       - name: Publish Windows single-file
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          PCL_WRITE_SECRET: ${{ inputs.include_secrets && '1' || '' }}
+          PCL_MS_CLIENT_ID: ${{ inputs.include_secrets && secrets.CLIENT_ID || '' }}
+          PCL_CURSEFORGE_API_KEY: ${{ inputs.include_secrets && secrets.CURSEFORGE_API_KEY || '' }}
+          PCL_SENTRY_DSN: ${{ inputs.include_secrets && secrets.SENTRY_DSN || '' }}
+          PCL_NAID_CLIENT_ID: ${{ inputs.include_secrets && secrets.NAID_CLIENT_ID || '' }}
+          PCL_NAID_CLIENT_SECRET: ${{ inputs.include_secrets && secrets.NAID_CLIENT_SECRET || '' }}
+          PCL_LINK_SERVER_ROOT: ${{ inputs.include_secrets && secrets.LINK_SERVER_ROOTS || '' }}
+          PCL_LOBBY_DEFAULT_SECRET: ${{ inputs.include_secrets && secrets.LOBBY_DEFAULT_SECRET || '' }}
+          PCL_GITHUB_SHA: ${{ github.sha }}
         run: |
           $singleOut = Join-Path "dist" "single-$env:RID"
           dotnet publish PCL.Launcher/PCL.Launcher.csproj `
