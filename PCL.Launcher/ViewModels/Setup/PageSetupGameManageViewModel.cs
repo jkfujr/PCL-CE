@@ -1,7 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.IO.Net.Http;
 using PCL.Core.UI.Dialogs;
+using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;
 
 namespace PCL;
@@ -31,6 +33,12 @@ public partial class PageSetupGameManageViewModel : ViewModelBase
     [ObservableProperty] private int _versionListIndex = Math.Max(
         0,
         Config.Download.VersionListSource);
+
+    [ObservableProperty]
+    private string _customBmclapiMirror = Config.Download.CustomBmclapiMirror ?? string.Empty;
+
+    [ObservableProperty]
+    private string _customMcimMirror = Config.Download.CustomMcimMirror ?? string.Empty;
 
     public bool FileFormatSettingsVisible => Lang.IsChineseMainland;
 
@@ -78,6 +86,27 @@ public partial class PageSetupGameManageViewModel : ViewModelBase
         CompSourceIndex = Math.Clamp(Config.Download.Comp.CompSourceSolution, 0, 2);
         LocalNameStyleIndex = Math.Clamp(Config.Download.Comp.UiCompNameSolution, 0, 1);
         QuickBehaviorIndex = Math.Clamp(Config.Download.Comp.QuickDownloadBehavior, 0, 3);
+        CustomBmclapiMirror = Config.Download.CustomBmclapiMirror ?? string.Empty;
+        CustomMcimMirror = Config.Download.CustomMcimMirror ?? string.Empty;
+    }
+
+    /// <summary>保存自定义镜像源地址；留空表示使用内置镜像源。</summary>
+    public void ApplyCustomMirror()
+    {
+        var bmclapi = CustomBmclapiMirror?.Trim() ?? string.Empty;
+        var mcim = CustomMcimMirror?.Trim() ?? string.Empty;
+        if (!MirrorUrlRewriter.IsValidMirrorBase(bmclapi)
+            || !MirrorUrlRewriter.IsValidMirrorBase(mcim))
+        {
+            HintService.Show(Hints.Error(Lang.Text("Setup.GameManage.Source.CustomMirror.Invalid")));
+            return;
+        }
+
+        Config.Download.CustomBmclapiMirror = bmclapi;
+        Config.Download.CustomMcimMirror = mcim;
+        HintService.Show(Hints.Success(
+            Lang.Text("Setup.GameManage.Source.CustomMirror.Success"),
+            false));
     }
 
     /// <summary>首次把下载线程调到 64 及以上时给出警告。</summary>

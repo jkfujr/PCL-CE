@@ -129,6 +129,47 @@
                                            ToolTip.Tip="{loc:Loc Setup.GameManage.Download.FixAuthlib.ToolTip}" />
                         </Grid>
                     </Grid>
+                    <Grid Margin="0,14,0,0"
+                          RowDefinitions="28,7,28,7,Auto,8,28">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="Name" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,25,0"
+                                   Text="{loc:Loc Setup.GameManage.Source.CustomBmclapiMirror}" />
+                        <ui:MyTextBox x:Name="TextCustomBmclapiMirror"
+                                      Grid.Row="0"
+                                      Grid.Column="1"
+                                      HorizontalAlignment="Stretch"
+                                      HintText="{loc:Loc Setup.GameManage.Source.CustomMirror.Placeholder}"
+                                      Text="{Binding CustomBmclapiMirror, Mode=TwoWay}" />
+                        <TextBlock Grid.Row="2"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,25,0"
+                                   Text="{loc:Loc Setup.GameManage.Source.CustomMcimMirror}" />
+                        <ui:MyTextBox x:Name="TextCustomMcimMirror"
+                                      Grid.Row="2"
+                                      Grid.Column="1"
+                                      HorizontalAlignment="Stretch"
+                                      HintText="{loc:Loc Setup.GameManage.Source.CustomMirror.Placeholder}"
+                                      Text="{Binding CustomMcimMirror, Mode=TwoWay}" />
+                        <TextBlock Grid.Row="4"
+                                   Grid.ColumnSpan="2"
+                                   Margin="0,2,0,0"
+                                   TextWrapping="Wrap"
+                                   Opacity="0.7"
+                                   Text="{loc:Loc Setup.GameManage.Source.CustomMirror.Hint}" />
+                        <ui:MyButton x:Name="BtnApplyCustomMirror"
+                                     Grid.Row="6"
+                                     Grid.Column="1"
+                                     HorizontalAlignment="Right"
+                                     MinWidth="120"
+                                     Padding="13,0"
+                                     Text="{loc:Loc Setup.GameManage.Source.CustomMirror.Apply}" />
+                    </Grid>
                 </StackPanel>
             </ui:MyCard>
 

@@ -128,6 +128,7 @@ public static class FileDownloader
                 }
 
                 if (retry == 0 && DownloadSources.IsBmclapi(url)
+                    && !DownloadSources.HasCustomBmclapiMirror
                     && await TryMirrorZAsync(url).ConfigureAwait(false))
                     return;
             }

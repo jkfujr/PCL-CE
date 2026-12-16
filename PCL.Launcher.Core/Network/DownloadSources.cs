@@ -1,4 +1,5 @@
 using System.Globalization;
+using PCL.Core.App;
 using PCL.Core.IO;
 
 namespace PCL;
@@ -16,6 +17,10 @@ public static class DownloadSources
 
     /// <summary>下载文件时是否优先使用官方源。</summary>
     public static bool PreferMojang { get; set; }
+
+    /// <summary>是否配置了自定义 BMCLAPI 镜像地址。</summary>
+    public static bool HasCustomBmclapiMirror =>
+        !string.IsNullOrWhiteSpace(Config.Download.CustomBmclapiMirror);
 
     internal static bool IsBmclapi(string url)
     {

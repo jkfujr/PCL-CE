@@ -53,6 +53,7 @@ public partial class PageSetupGameManage : MyPageRight, ISetupResetPage
             Config.Tool.SnapshotNotification = CheckUpdateSnapshot.Checked == true);
         CheckHelpLauncherLanguage.Change += (_, _) => WriteIfReady(() =>
             Config.Tool.AutoChangeLanguage = CheckHelpLauncherLanguage.Checked == true);
+        BtnApplyCustomMirror.Click += (_, _) => ViewModel.ApplyCustomMirror();
 
         Loaded += (_, _) =>
         {

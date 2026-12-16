@@ -2666,6 +2666,13 @@
     <sys:String x:Key="Setup.GameManage.Source.UseOfficial">Prefer official sources</sys:String>
     <sys:String x:Key="Setup.GameManage.Source.Version">Version list source</sys:String>
     <sys:String x:Key="Setup.GameManage.Source.Version.Mirror">Prefer mirror sources (recently released versions may be missing)</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomBmclapiMirror">Custom BMCLAPI mirror URL</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMcimMirror">Custom MCIM mirror URL</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Placeholder">Leave empty for built-in mirrors, e.g. https://mirror.example.com</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Hint">When using a self-hosted mirror, set the file download source and version list source above to "Prefer mirror sources". The BMCLAPI URL must keep the same path layout as the official mirror (e.g. /mc/game/version_manifest.json, /maven, /libraries, /assets); the MCIM URL must be compatible with mod.mcimirror.top paths. Changes take effect after clicking Apply.</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Apply">Apply mirror settings</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Invalid">Invalid mirror URL. Enter a full URL starting with http:// or https://.</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Success">Mirror settings saved</sys:String>
 
     <!-- Setup.GameManage.Accessibility -->
 

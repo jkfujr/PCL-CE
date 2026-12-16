@@ -2666,6 +2666,13 @@
     <sys:String x:Key="Setup.GameManage.Source.UseOfficial">盡量使用官方源</sys:String>
     <sys:String x:Key="Setup.GameManage.Source.Version">版本清單源</sys:String>
     <sys:String x:Key="Setup.GameManage.Source.Version.Mirror">盡量使用鏡像來源（可能缺少剛更新的版本）</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomBmclapiMirror">自訂 BMCLAPI 鏡像位址</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMcimMirror">自訂 MCIM 鏡像位址</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Placeholder">留空使用內建鏡像，例如 https://mirror.example.com</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Hint">使用自建鏡像時，請將上方的檔案下載源和版本清單源設為「盡量使用鏡像來源」。BMCLAPI 位址需保持與官方鏡像相同的路徑結構（例如 /mc/game/version_manifest.json、/maven、/libraries、/assets）；MCIM 位址需相容 mod.mcimirror.top 的路徑結構。填寫後點擊套用立即生效。</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Apply">套用鏡像來源</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Invalid">鏡像來源位址無效，請輸入以 http:// 或 https:// 開頭的完整位址。</sys:String>
+    <sys:String x:Key="Setup.GameManage.Source.CustomMirror.Success">鏡像來源設定已儲存</sys:String>
 
     <!-- Setup.GameManage.Accessibility -->
 

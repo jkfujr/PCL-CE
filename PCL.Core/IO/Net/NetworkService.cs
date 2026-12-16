@@ -67,6 +67,7 @@ public partial class NetworkService
         var services = new ServiceCollection();
         services.ConfigureHttpClientDefaults(b => b
             .ConfigurePrimaryHttpMessageHandler(_GetSocketsHttpHandler)
+            .AddHttpMessageHandler(() => new MirrorRewriteHandler())
             .ConfigureHttpClient(c => c.DefaultRequestHeaders
                 .UserAgent.Add(new ProductInfoHeaderValue("PCL-CE", Basics.VersionName)))
             .SetHandlerLifetime(TimeSpan.FromMinutes(LifeTime)));
