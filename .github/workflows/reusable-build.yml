@@ -113,6 +113,24 @@ jobs:
           $destination = Join-Path "dist" "$env:ASSET_NAME.zip"
           Compress-Archive -Path $source -DestinationPath $destination -Force
 
+      - name: Publish Windows single-file
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $singleOut = Join-Path "dist" "single-$env:RID"
+          dotnet publish PCL.Launcher/PCL.Launcher.csproj `
+            -c "$env:CONFIGURATION" -r "$env:RID" -p:Platform="$env:PLATFORM" `
+            --no-self-contained `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:IncludeAllContentForSelfExtract=true `
+            -p:DebugType=None -p:DebugSymbols=false `
+            -o "$singleOut"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $arch = if ($env:RID -eq "win-x64") { "x64" } else { "ARM64" }
+          $destination = Join-Path "dist" "PCL2_CE_$($env:CONFIGURATION)_$arch.exe"
+          Copy-Item (Join-Path $singleOut "PCL.Launcher.exe") $destination -Force
+
       - name: Package Linux
         if: runner.os == 'Linux'
         shell: bash
@@ -137,6 +155,7 @@ jobs:
         with:
           name: PCL2_CE_${{ inputs.configuration }}_${{ inputs.target }}
           path: |
+            dist/*.exe
             dist/*.zip
             dist/*.dmg
             dist/*.AppImage
