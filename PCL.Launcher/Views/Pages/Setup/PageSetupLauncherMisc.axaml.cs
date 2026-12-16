@@ -93,6 +93,9 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         });
         CheckDebugDelay.Change += (_, _) =>
             WriteIfReady(() => Config.Debug.AddRandomDelay = CheckDebugDelay.Checked == true);
+        CheckDebugDisableRegionRestriction.Change += (_, _) =>
+            WriteIfReady(() => Config.Debug.DisableRegionRestriction =
+                CheckDebugDisableRegionRestriction.Checked == true);
 
         RadioHttpProxyType0.Check += (_, _) => WriteProxyType(0);
         RadioHttpProxyType1.Check += (_, _) => WriteProxyType(1);
@@ -200,6 +203,8 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
             CheckDebugSkipCopy.Checked = Config.Debug.DontCopy;
             CheckDebugMode.Checked = Config.Debug.Enabled;
             CheckDebugDelay.Checked = Config.Debug.AddRandomDelay;
+            CheckDebugDisableRegionRestriction.Checked =
+                Config.Debug.DisableRegionRestriction;
         }
         finally
         {

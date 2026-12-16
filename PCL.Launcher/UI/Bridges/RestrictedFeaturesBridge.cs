@@ -1,3 +1,4 @@
+using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.App.Region;
 using PCL.Core.UI.Hints;
@@ -31,6 +32,8 @@ public sealed class RestrictedFeaturesBridge : IRestrictedFeatures
 
     private static RegionAssessment _Assess()
     {
+        if (Config.Debug.DisableRegionRestriction)
+            return new RegionAssessment(RegionClassification.Other, "debug-disabled");
 #if DEBUG || DEBUGCI
         return new RegionAssessment(RegionClassification.Other, "debug-build");
 #else

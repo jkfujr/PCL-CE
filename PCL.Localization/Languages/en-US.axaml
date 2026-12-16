@@ -3095,6 +3095,8 @@
     <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.OnlyLinux">This option is only available on Linux.</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay">Add delay</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay.ToolTip">Add random delays at various stages, slowing down loading to test whether certain features work correctly.&#xA;This will seriously affect launcher performance. Not recommended unless specifically needed.</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.DisableRegionRestriction">Disable region restriction check</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.DisableRegionRestriction.ToolTip">Disable the check that restricts Minecraft downloads, repairs, and modpack installation based on the system time zone and country or region settings.&#xA;For debugging only; not recommended unless specifically needed.</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode">Debug mode</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode.Hint">Some debug information will switch display after refresh or launcher restart!</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode.ToolTip">Show debug information and more error details.&#xA;This may slightly decrease launcher performance. Not recommended unless specifically needed.</sys:String>

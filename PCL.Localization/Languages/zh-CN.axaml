@@ -3095,6 +3095,8 @@
     <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.OnlyLinux">此选项仅在 Linux 上生效。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay">添加延迟</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay.ToolTip">在各个环节添加随机的延迟，拖慢加载速度，以测试部分功能是否正常运行。&#xA;这会严重影响启动器运行，若无特殊需要不建议开启。</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.DisableRegionRestriction">禁用区域限制检测</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.DisableRegionRestriction.ToolTip">禁用基于系统时区与中国大陆地区设置的 Minecraft 下载、补全与整合包安装限制检测。&#xA;仅用于调试，若无特殊需要不建议开启。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode">调试模式</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode.Hint">部分调试信息将在刷新或启动器重启后切换显示！</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode.ToolTip">显示调试信息与更多错误信息。&#xA;这会导致启动器性能略有下降，若无特殊需要不建议开启。</sys:String>

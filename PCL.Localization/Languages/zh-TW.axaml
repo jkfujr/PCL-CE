@@ -3036,6 +3036,8 @@
     <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.OnlyLinux">此選項僅在 Linux 上生效。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay">新增延遲</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay.ToolTip">在各個環節新增隨機的延遲，拖慢載入速度，以測試部分功能是否正常執行。&#xA;這會嚴重影響啟動器執行，若無特殊需要不建議開啟。</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.DisableRegionRestriction">停用區域限制偵測</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.DisableRegionRestriction.ToolTip">停用基於系統時區與中國大陸地區設定的 Minecraft 下載、補全與整合包安裝限制偵測。&#xA;僅用於除錯，若無特殊需要不建議開啟。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode">除錯模式</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode.Hint">部分除錯資訊將在重新整理或啟動器重啟後切換顯示！</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode.ToolTip">顯示除錯資訊與更多錯誤資訊。&#xA;這會導致啟動器效能略有下降，若無特殊需要不建議開啟。</sys:String>
