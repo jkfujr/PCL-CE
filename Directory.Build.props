@@ -19,10 +19,14 @@
 
     <PropertyGroup Condition="'$(Configuration)' == 'Beta'">
         <DefineConstants>$(DefineConstants);BETA;PUBLISH</DefineConstants>
+        <!-- SDK 默认追加 TRACE，正式构建需要移除，避免警告/错误等级升级为界面提示和弹窗 -->
+        <DisableDiagnosticTracing>true</DisableDiagnosticTracing>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release' Or '$(Configuration)' == 'Publish'">
         <DefineConstants>$(DefineConstants);RELEASE;PUBLISH</DefineConstants>
+        <!-- SDK 默认追加 TRACE，正式构建需要移除，避免警告/错误等级升级为界面提示和弹窗 -->
+        <DisableDiagnosticTracing>true</DisableDiagnosticTracing>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Beta' Or '$(Configuration)' == 'Release' Or '$(Configuration)' == 'Publish'">
