@@ -5,6 +5,9 @@ permissions:
   actions: write
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
       configuration:
@@ -21,7 +24,35 @@ on:
         type: string
 
 jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      configuration: ${{ steps.resolve.outputs.configuration }}
+    steps:
+      - name: Resolve release metadata
+        id: resolve
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_CONFIGURATION: ${{ inputs.configuration }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            version="$INPUT_VERSION"
+            configuration="$INPUT_CONFIGURATION"
+          else
+            version="${GITHUB_REF_NAME#v}"
+            configuration="Release"
+          fi
+          if [ -z "$version" ]; then
+            echo "version is required" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "configuration=$configuration" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: meta
     strategy:
       fail-fast: false
       matrix:
@@ -53,17 +84,18 @@ jobs:
 
     uses: ./.github/workflows/reusable-build.yml
     with:
-      configuration: ${{ inputs.configuration }}
+      configuration: ${{ needs.meta.outputs.configuration }}
       target: ${{ matrix.target }}
       rid: ${{ matrix.rid }}
       platform: ${{ matrix.platform }}
       runner: ${{ matrix.runner }}
-      version: ${{ inputs.version }}
+      version: ${{ needs.meta.outputs.version }}
       include_secrets: true
       include_apple_signing: true
     secrets: inherit
 
   changelog:
+    needs: meta
     runs-on: ubuntu-latest
     steps:
       - name: Checkout all
@@ -77,7 +109,7 @@ jobs:
           tool: git-cliff
 
       - name: Create local release tag
-        run: git tag -f "v${{ inputs.version }}"
+        run: git tag -f "v${{ needs.meta.outputs.version }}"
 
       - name: Generate changelog
         run: git-cliff --latest -o CHANGELOG.md
@@ -88,15 +120,15 @@ jobs:
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           draft: true
-          tag_name: v${{ inputs.version }}
-          name: Release ${{ inputs.version }}
+          tag_name: v${{ needs.meta.outputs.version }}
+          name: Release ${{ needs.meta.outputs.version }}
           body_path: CHANGELOG.md
-          prerelease: ${{ inputs.configuration == 'Beta' }}
+          prerelease: ${{ needs.meta.outputs.configuration == 'Beta' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish_assets:
-    needs: [ build, changelog ]
+    needs: [ meta, build, changelog ]
     permissions:
       actions: read
       contents: write
@@ -106,7 +138,7 @@ jobs:
       - name: Download Build Artifacts
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          pattern: PCL2_CE_${{ inputs.configuration }}_*
+          pattern: PCL2_CE_${{ needs.meta.outputs.configuration }}_*
           path: ./release
           merge-multiple: true
 
@@ -120,31 +152,32 @@ jobs:
             release/*.deb
             release/*.rpm
           verify: true
-          verify-cert-identity: https://github.com/${{ github.repository }}/.github/workflows/release-publish.yml@refs/heads/dev
+          verify-cert-identity: https://github.com/${{ github.repository }}/.github/workflows/release-publish.yml@${{ github.ref }}
           verify-oidc-issuer: https://token.actions.githubusercontent.com
 
       - name: Upload archives and signatures to Release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           draft: true
-          tag_name: v${{ inputs.version }}
+          tag_name: v${{ needs.meta.outputs.version }}
           files: release/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish_draft:
-    needs: [ publish_assets ]
+    needs: [ meta, publish_assets ]
     runs-on: ubuntu-latest
     steps:
       - name: Publish Draft
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
-          tag_name: v${{ inputs.version }}
+          tag_name: v${{ needs.meta.outputs.version }}
 
       - name: Trigger MirrorChyanUploading
+        if: github.repository == 'PCL-Community/PCL-CE'
         run: |
           MRC_CHANNEL="stable"
-          if [ "${{ inputs.configuration }}" = "Beta" ]; then
+          if [ "${{ needs.meta.outputs.configuration }}" = "Beta" ]; then
             MRC_CHANNEL="beta"
           fi
 
@@ -155,6 +188,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Trigger MirrorChyanReleaseNote
+        if: github.repository == 'PCL-Community/PCL-CE'
         run: |
           gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_release_note.yml
         env:

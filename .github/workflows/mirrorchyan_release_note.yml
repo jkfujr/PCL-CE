@@ -10,6 +10,7 @@ on:
 
 jobs:
   mirrorchyan:
+    if: github.repository == 'PCL-Community/PCL-CE'
     runs-on: macos-latest
 
     steps:
